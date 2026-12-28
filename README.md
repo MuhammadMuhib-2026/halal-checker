@@ -83,4 +83,4 @@ I came up with the idea, chose the features, and tested each version. I built th
 
 ## Thanks to
 
-Text finder and Chinese/Japanese reader: [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) through [RapidOCR](https://github.com/RapidAI/RapidOCR) (Apache 2.0). Korean, Latin and Russian readers: [EasyOCR](https://github.com/JaidedAI/EasyOCR) (Apache 2.0), converted to ONNX. [ONNX Runtime](https://onnxruntime.ai) (MIT). [Leaflet](https://leafletjs.com) (BSD 2-Clause). Marcellus font (OFL). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL).
+Text finder, Korean reader and Chinese/Japanese reader: [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) through [RapidOCR](https://github.com/RapidAI/RapidOCR) (Apache 2.0). Latin and Russian readers: [EasyOCR](https://github.com/JaidedAI/EasyOCR) (Apache 2.0), converted to ONNX. [ONNX Runtime](https://onnxruntime.ai) (MIT). [Leaflet](https://leafletjs.com) (BSD 2-Clause). Marcellus font (OFL). Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL).

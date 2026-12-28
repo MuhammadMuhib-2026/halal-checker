@@ -13,7 +13,7 @@ ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardw
 
 const READ_SIZE = 2400;             // letters are read from a sharp image
 const FAST = 960;                   // finding the text works on a smaller, faster one
-const MODELS = {ko: "korean", latin: "latin", ru: "cyrillic", ja: "cjk", zh: "cjk"};
+const MODELS = {ko: "korean5", latin: "latin", ru: "cyrillic", ja: "cjk", zh: "cjk"};
 const loaded = new Map();
 
 async function download(path, report) {
@@ -217,6 +217,24 @@ function labelPart(photo, canvas, boxes) {
 
 // ---------- 2. Find the text lines ----------
 
+// The best curve (a straight line, or up to x^3) through the middle of a line of text.
+function follow(points, terms) {
+  let c = null, trust = points.map(() => 1);
+  for (let round = 0; round < 4; round++) {
+    const v = points.map(([x]) => Array.from({length: terms}, (_, i) => x ** i));
+    const A = Array.from({length: terms}, (_, i) => Array.from({length: terms}, (_, j) => v.reduce((t, r, k) => t + trust[k] * r[i] * r[j], i === j && i > 1 ? points.length * .002 : 0)));
+    const fit = solve(A, Array.from({length: terms}, (_, i) => v.reduce((t, r, k) => t + trust[k] * r[i] * points[k][1], 0)));
+    if (!fit) break;
+    c = fit;
+    trust = points.map(([, y], k) => 1 / (1 + (v[k].reduce((t, q, i) => t + q * c[i], 0) - y) ** 2));
+  }
+  return c || [points.reduce((t, p) => t + p[1], 0) / points.length];
+}
+function middleOf({from, wide, curve}, x) { // height of the middle of a line at x
+  const u = Math.min(1.1, Math.max(-1.1, (x - from) / wide * 2 - 1));
+  return curve.reduceRight((t, c) => t * u + c, 0);
+}
+
 async function findText({session}, canvas, size) {
   const W = canvas.width, H = canvas.height, k = size / Math.max(W, H);
   const w = Math.max(32, Math.round(W * k / 32) * 32), h = Math.max(32, Math.round(H * k / 32) * 32), n = w * h;
@@ -227,16 +245,19 @@ async function findText({session}, canvas, size) {
     x[2 * n + i] = (p[i * 4] / 255 - .406) / .225;
   }
   const out = Object.values(await session.run({[session.inputNames[0]]: new ort.Tensor("float32", x, [1, 3, h, w])}))[0].data;
-  const seen = new Uint8Array(n), stack = new Int32Array(n), boxes = [];
+  const seen = new Uint8Array(n), stack = new Int32Array(n), boxes = [], high = new Int32Array(w), low = new Int32Array(w);
   for (let start = 0; start < n; start++) {
     if (seen[start] || out[start] <= .3) continue;
     let top = 0, area = 0, sum = 0, x0 = w, y0 = h, x1 = 0, y1 = 0;
+    high.fill(h); low.fill(-1);
     stack[top++] = start;
     seen[start] = 1;
     while (top) { // collect all touching text pixels
       const i = stack[--top], px = i % w, py = (i - px) / w;
       area++; sum += out[i];
       x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
+      if (py < high[px]) high[px] = py;
+      if (py > low[px]) low[px] = py;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         const qx = px + dx, qy = py + dy, q = qy * w + qx;
         if (qx >= 0 && qy >= 0 && qx < w && qy < h && !seen[q] && out[q] > .3) { seen[q] = 1; stack[top++] = q; }
@@ -244,16 +265,25 @@ async function findText({session}, canvas, size) {
     }
     const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
     if (bw < 4 || bh < 4 || sum / area < .5) continue;
-    const grow = area * 1.6 / (2 * (bw + bh)); // the network marks only the middle of a line
-    boxes.push({x0: Math.max(0, Math.floor((x0 - grow) * W / w)), y0: Math.max(0, Math.floor((y0 - grow) * H / h)),
-                x1: Math.min(W, Math.floor((x1 + 1 + grow) * W / w) + 1), y1: Math.min(H, Math.floor((y1 + 1 + grow) * H / h) + 1)});
+    // Text on a can is curved: follow the middle of the line from left to right.
+    const thick = area / bw, flat = bh > bw, points = [];
+    for (let px = x0; px <= x1; px++) if (low[px] >= 0) points.push([(px - x0) / Math.max(1, bw - 1) * 2 - 1, (high[px] + low[px]) / 2]);
+    const curve = flat ? [(y0 + y1) / 2] : follow(points, bw > 8 * thick ? 4 : bw > 3 * thick ? 2 : 1);
+    const tall = flat ? bh : Math.max(thick, 3), grow = area * 1.6 / (2 * (bw + tall)); // the network marks only the middle of a line
+    const kx = W / w, ky = H / h, line = {
+      x0: Math.max(0, Math.floor((x0 - grow) * kx)), x1: Math.min(W, Math.floor((x1 + 1 + grow) * kx) + 1),
+      h: (tall + 2 * grow) * ky, from: x0 * kx, wide: Math.max(1, bw - 1) * kx, curve: curve.map((c, i) => (i ? c : c + .5) * ky)};
+    const ys = [0, .25, .5, .75, 1].map(t => middleOf(line, line.x0 + t * (line.x1 - line.x0)));
+    line.y0 = Math.max(0, Math.floor(Math.min(...ys) - line.h / 2));
+    line.y1 = Math.min(H, Math.ceil(Math.max(...ys) + line.h / 2));
+    boxes.push(line);
   }
   return boxes;
 }
 
 // Small print needs a bigger picture. Look at it in strips, so that weak phones can do it too.
 async function findSmallText(find, canvas, boxes) {
-  const heights = boxes.map(b => b.y1 - b.y0).sort((a, b) => a - b), middle = heights[heights.length >> 1] || 20;
+  const heights = boxes.map(b => b.h).sort((a, b) => a - b), middle = heights[heights.length >> 1] || 20;
   const W = canvas.width, H = canvas.height, most = Math.max(W, H);
   const k = Math.min(1, 1920 / most, Math.max(1280 / most, 26 / middle)); // lines about 26 pixels high are easy to find
   const strip = Math.min(H, Math.round(800 / k)), lap = Math.round(Math.min(strip * .4, Math.max(3 * middle, 60 / k))), found = [];
@@ -262,27 +292,54 @@ async function findSmallText(find, canvas, boxes) {
     const part = draw(canvas, W, strip, 0, top, W, strip);
     for (const b of await findText(find, part, Math.max(W, strip) * k)) {
       if ((b.y0 < 3 && top > 0) || (b.y1 > strip - 3 && !last)) continue; // cut by the edge: the next strip has it whole
-      const c = {...b, y0: b.y0 + top, y1: b.y1 + top};
-      const twin = found.findIndex(o => Math.min(o.x1, c.x1) - Math.max(o.x0, c.x0) > .5 * Math.min(o.x1 - o.x0, c.x1 - c.x0)
-        && Math.min(o.y1, c.y1) - Math.max(o.y0, c.y0) > .5 * Math.min(o.y1 - o.y0, c.y1 - c.y0));
+      const c = {...b, y0: b.y0 + top, y1: b.y1 + top, curve: b.curve.map((v, i) => i ? v : v + top)};
+      const twin = found.findIndex(o => {
+        const l = Math.max(o.x0, c.x0), r = Math.min(o.x1, c.x1);
+        return r - l > .5 * Math.min(o.x1 - o.x0, c.x1 - c.x0) && Math.abs(middleOf(o, (l + r) / 2) - middleOf(c, (l + r) / 2)) < .5 * Math.min(o.h, c.h);
+      });
       if (twin < 0) found.push(c);
       else if (c.x1 - c.x0 > found[twin].x1 - found[twin].x0) found[twin] = c;
     }
-    if (last) return found.sort((a, b) => a.y0 - b.y0);
+    if (last) return found.sort((a, b) => middleOf(a, a.x0) - middleOf(b, b.x0));
   }
 }
 
 // ---------- 3. Read each line ----------
 
-async function readLine({session, chars}, canvas, b, cjk) {
-  const bw = b.x1 - b.x0, bh = b.y1 - b.y0, h = cjk ? 48 : 64, w = Math.max(h, Math.round(h * bw / bh)), n = w * h;
-  const p = pixels(draw(canvas, w, h, b.x0, b.y0, bw, bh));
-  const x = new Float32Array(cjk ? 3 * n : n);
+// Cut one line out along its curve, as a straight strip of w x h pixels.
+let seen = {}; // pixels of the last canvas
+function straighten(canvas, b, w, h) {
+  if (seen.canvas !== canvas) seen = {canvas, p: pixels(canvas)};
+  const {p} = seen, W = canvas.width, H = canvas.height, out = new Uint8ClampedArray(w * h * 4), k = b.h / h, kx = (b.x1 - b.x0) / w;
+  const many = Math.max(1, Math.min(4, Math.round(k))); // several looks per pixel when it gets smaller
+  for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) {
+    let R = 0, G = 0, B = 0;
+    for (let i = 0; i < many; i++) {
+      const sx = Math.min(W - 1.001, Math.max(0, b.x0 + (x + (i + .5) / many) * kx - .5)), middle = middleOf(b, sx);
+      for (let j = 0; j < many; j++) {
+        const sy = Math.min(H - 1.001, Math.max(0, middle + (y + (j + .5) / many) * k - b.h / 2 - .5));
+        const X = sx | 0, Y = sy | 0, u = sx - X, v = sy - Y, q = (Y * W + X) * 4, r = q + W * 4;
+        const a1 = (1 - u) * (1 - v), a2 = u * (1 - v), a3 = (1 - u) * v, a4 = u * v;
+        R += p[q] * a1 + p[q + 4] * a2 + p[r] * a3 + p[r + 4] * a4;
+        G += p[q + 1] * a1 + p[q + 5] * a2 + p[r + 1] * a3 + p[r + 5] * a4;
+        B += p[q + 2] * a1 + p[q + 6] * a2 + p[r + 2] * a3 + p[r + 6] * a4;
+      }
+    }
+    const o = (y * w + x) * 4, all = many * many;
+    out[o] = R / all; out[o + 1] = G / all; out[o + 2] = B / all; out[o + 3] = 255;
+  }
+  return out;
+}
+
+async function readLine({session, chars}, canvas, b, paddle) { // two families of readers: PaddleOCR and EasyOCR
+  const h = paddle ? 48 : 64, w = Math.max(h, Math.round(h * (b.x1 - b.x0) / b.h)), n = w * h;
+  const p = straighten(canvas, b, w, h);
+  const x = new Float32Array(paddle ? 3 * n : n);
   for (let i = 0; i < n; i++) {
-    if (cjk) for (let c = 0; c < 3; c++) x[c * n + i] = p[i * 4 + 2 - c] / 127.5 - 1;
+    if (paddle) for (let c = 0; c < 3; c++) x[c * n + i] = p[i * 4 + 2 - c] / 127.5 - 1;
     else x[i] = (.299 * p[i * 4] + .587 * p[i * 4 + 1] + .114 * p[i * 4 + 2]) / 127.5 - 1;
   }
-  const out = Object.values(await session.run({[session.inputNames[0]]: new ort.Tensor("float32", x, [1, cjk ? 3 : 1, h, w])}))[0];
+  const out = Object.values(await session.run({[session.inputNames[0]]: new ort.Tensor("float32", x, [1, paddle ? 3 : 1, h, w])}))[0];
   const [, steps, size] = out.dims, y = out.data;
   const places = []; // where each letter is, to see letters get narrower around a can
   let text = "", sure = 0, count = 0, before = 0;
@@ -292,7 +349,7 @@ async function readLine({session, chars}, canvas, b, cjk) {
     if (best && best !== before) {
       text += chars[best - 1] ?? " ";
       let chance = y[t * size + best];
-      if (!cjk) { let all = 0; for (let k = 0; k < size; k++) all += Math.exp(y[t * size + k] - chance); chance = 1 / all; }
+      if (!paddle) { let all = 0; for (let k = 0; k < size; k++) all += Math.exp(y[t * size + k] - chance); chance = 1 / all; }
       sure += chance;
       count++;
       places.push(t);
@@ -306,9 +363,9 @@ async function readLine({session, chars}, canvas, b, cjk) {
 function wrappedWords(lines) {
   const joins = [];
   for (const a of lines) {
-    const height = a.y1 - a.y0;
-    const below = lines.filter(b => Math.abs(b.x0 - a.x0) < 3 * height && b.y0 > a.y0 && b.y0 - a.y0 < 2 * height && b.y0 > a.y1 - height * .6)
-      .sort((p, q) => p.y0 - q.y0)[0];
+    const start = l => middleOf(l, l.x0);
+    const below = lines.filter(b => Math.abs(b.x0 - a.x0) < 3 * a.h && start(b) - start(a) > .4 * a.h && start(b) - start(a) < 2 * a.h)
+      .sort((p, q) => start(p) - start(q))[0];
     if (below) joins.push(a.text.trim().slice(-3) + below.text.trim().slice(0, 3));
   }
   return joins;
@@ -320,11 +377,13 @@ let last = {}; // the last photo: {key, photo, canvas, boxes}
 
 const readAll = async (kind, canvas, boxes, id) => {
   const [, read] = await getReady(kind, id), lines = [];
-  for (const b of boxes) lines.push(await readLine(read, canvas, b, MODELS[kind] === "cjk"));
+  const sizes = boxes.map(b => b.h).sort((a, b) => a - b), usual = sizes[sizes.length >> 1];
+  for (const b of boxes) if (b.h < 5 * usual && b.y1 - b.y0 < 2.5 * (b.x1 - b.x0)) // no huge shapes, no text that runs up the side
+    lines.push(await readLine(read, canvas, b, ["cjk", "korean5"].includes(MODELS[kind])));
   return lines;
 };
 const aFew = boxes => { // a few lines of medium length are enough for a guess
-  const far = b => Math.abs(Math.log((b.x1 - b.x0) / (b.y1 - b.y0) / 8));
+  const far = b => Math.abs(Math.log((b.x1 - b.x0) / b.h / 8));
   return [...boxes].sort((a, b) => far(a) - far(b)).slice(0, 6);
 };
 const LETTERS = {ko: /[가-힣]/, ru: /[а-я]/i, zh: /[㐀-鿿ぁ-ヿ]/, latin: /[a-z]/i};
@@ -334,7 +393,9 @@ const LETTERS = {ko: /[가-힣]/, ru: /[а-я]/i, zh: /[㐀-鿿ぁ-ヿ]/, latin:
 async function howSure(kind, canvas, boxes, id) {
   const lines = await readAll(kind, canvas, aFew(boxes), id), text = lines.map(l => l.text).join("");
   const all = [...text].filter(c => /\p{L}/u.test(c)), own = all.filter(c => LETTERS[kind].test(c));
-  return lines.reduce((n, l) => n + l.sure * l.text.length, 0) / Math.max(1, text.length) * (own.length > all.length * .4 ? 1 : .5);
+  // A reader that doesn't know the letters skips most of them, so few letters for the space are a bad sign.
+  const filled = Math.min(1, text.replace(/ /g, "").length / (.6 * lines.reduce((n, l) => n + (l.x1 - l.x0) / l.h, 0)));
+  return lines.reduce((n, l) => n + l.sure * l.text.length, 0) / Math.max(1, text.length) * (own.length > all.length * .4 ? 1 : .5) * filled;
 }
 
 // Find the language: the first reader that is sure AND finds an ingredient list wins.
@@ -371,14 +432,15 @@ function cutSides(canvas, lines, kind) {
   };
   for (const line of lines) {
     if (line.text.length < 4 || !commonWords([line.text], kind)) continue;
-    const h = line.y1 - line.y0, near = Math.max(2, Math.round(h * .1)), far = Math.max(4, Math.round(h * .5));
-    const rows = [];
-    for (let y = Math.max(0, Math.round(line.y0 - 1.5 * h)); y < Math.min(H, line.y1 + 1.5 * h); y += Math.max(1, Math.round(h / 12))) rows.push(y);
+    const h = line.h, near = Math.max(2, Math.round(h * .1)), far = Math.max(4, Math.round(h * .5));
     const gaps = line.places.slice(1).map((t, i) => t - line.places[i]), some = ["ko", "ja", "zh"].includes(kind) ? 3 : 7;
     const usual = [...gaps].sort((a, b) => a - b)[gaps.length >> 1] || 1;
     for (const [side, way, end] of [["left", -1, line.x0], ["right", 1, line.x1]]) {
+      const middle = middleOf(line, end);
       if (cut[side]) continue;
       if (way < 0 ? end < .3 * h : end > W - .3 * h) { cut[side] = true; continue; } // at the edge of the photo
+      const rows = [];
+      for (let y = Math.max(0, Math.round(middle - 2 * h)); y < Math.min(H, middle + 2 * h); y += Math.max(1, Math.round(h / 12))) rows.push(y);
       let edge = 0;
       for (let d = Math.round(-.5 * h); d < 3.5 * h && !edge; d += 2) {
         const x = Math.round(end + way * d);
@@ -393,13 +455,17 @@ function cutSides(canvas, lines, kind) {
         if (all > rows.length * .5 && good > all * .85) edge = d || 1;
       }
       if (!edge) continue;
+      // Is it only the edge of a box on the label? Then other lines close by go on past it.
+      const wall = end + way * edge;
+      if (lines.some(l => l.sure > .7 && l.text.length > 4 && Math.abs(middleOf(l, way < 0 ? l.x0 : l.x1) - middle) < 8 * h
+        && way * ((way < 0 ? l.x0 : l.x1) - wall) > 1.5 * h)) continue;
       const last = way < 0 ? gaps.slice(0, some) : gaps.slice(-some);
       const narrow = gaps.length > 2 * some && last.reduce((a, b) => a + b, 0) / some < .75 * usual;
       let print = 0, columns = 0;
       for (let d = Math.round(.2 * h); d < edge - .2 * h; d++, columns++) {
         const x = Math.round(end + way * d);
         let low = 255, high = 0;
-        for (let y = Math.max(0, line.y0); y < Math.min(H, line.y1); y++) { const v = p[(y * W + x) * 4 + 1]; low = Math.min(low, v); high = Math.max(high, v); }
+        for (let y = Math.max(0, Math.round(middle - h / 2)); y < Math.min(H, middle + h / 2); y++) { const v = p[(y * W + x) * 4 + 1]; low = Math.min(low, v); high = Math.max(high, v); }
         if (high - low > 45) print++;
       }
       if (narrow || edge < .4 * h || (columns > .3 * h && print > .4 * columns)) cut[side] = true;
