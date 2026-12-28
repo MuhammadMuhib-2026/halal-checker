@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // One mark per person and place. Everyone can read, and people can change only their own.
+    match /marks/{id} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && id == request.auth.uid + '_' + request.resource.data.place
+        && request.resource.data.keys().hasOnly(['place', 'cell', 'level', 'time'])
+        && request.resource.data.place is string && request.resource.data.place.size() < 80
+        && request.resource.data.cell is string && request.resource.data.cell.size() < 16
+        && request.resource.data.level in ['all', 'some', 'no']
+        && request.resource.data.time is timestamp;
+      allow delete: if request.auth != null && id.matches('^' + request.auth.uid + '_.*');
+    }
+    // Restaurants people add. Nobody can change one later except you, in the Firebase console.
+    match /places/{id} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['name', 'address', 'lat', 'lon', 'cell', 'time'])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && request.resource.data.address is string && request.resource.data.address.size() <= 160
+        && request.resource.data.lat is number && request.resource.data.lon is number
+        && request.resource.data.cell is string && request.resource.data.cell.size() < 16
+        && request.resource.data.time is timestamp;
+    }
+  }
+}

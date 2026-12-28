@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halal Checker</title>
+<meta name="description" content="Check food labels from photos and find halal restaurants near you. Free, in 13 languages.">
+<meta name="theme-color" content="#0b3a30">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main>
+  <select id="language" aria-label="Language"></select>
+  <header class="hero">
+    <div class="scene" aria-hidden="true">
+      <img src="img/scene.svg" alt=""><div id="twinkle"></div><b class="comet"></b><img class="steam" src="img/steam.svg" alt="">
+      <img class="lantern" src="img/lantern.svg" alt="" style="left:-2.5%;top:0;animation-duration:5s">
+      <img class="lantern" src="img/lantern.svg" alt="" style="left:28.5%;top:-8%;animation-duration:4.4s">
+      <img class="lantern" src="img/lantern.svg" alt="" style="left:59%;top:-8%;animation-duration:4.8s">
+      <img class="lantern" src="img/lantern.svg" alt="" style="left:90%;top:0;animation-duration:5.4s">
+    </div>
+    <div class="words"><em data-t="salam"></em><h1 data-t="title"></h1><p data-t="tagline"></p></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-check" aria-controls="page-check" data-t="tab_check"></button>
+    <button role="tab" id="tab-eat" aria-controls="page-eat" data-t="tab_eat"></button>
+  </nav>
+
+  <section id="page-check" role="tabpanel" aria-labelledby="tab-check">
+    <p data-t="intro"></p>
+    <label class="field"><span data-t="packlang"></span><select id="pack"></select></label>
+    <div class="pick">
+      <label class="drop" id="drop"><svg viewBox="0 0 48 48"><path d="M6 36V12H42V36ZM6 32L17 22L26 30L32 25L42 33M32 18h.1"/></svg>
+        <span data-t="upload"></span><input type="file" id="files" accept="image/*" multiple></label>
+      <label class="drop"><svg viewBox="0 0 48 48"><path d="M6 14H15L19 8H29L33 14H42V38H6Z"/><circle cx="24" cy="25" r="8"/></svg>
+        <span data-t="camera"></span><input type="file" id="camera" accept="image/*" capture="environment"></label>
+    </div>
+    <div id="loading" hidden><span id="loading-text"></span><div class="bar"><i></i></div></div>
+    <label class="tick" id="same-row" hidden><input type="checkbox" id="same"><span data-t="same"></span></label>
+    <div id="results" aria-live="polite"></div>
+    <p class="small" data-t="note"></p>
+  </section>
+
+  <section id="page-eat" role="tabpanel" aria-labelledby="tab-eat" hidden>
+    <form id="search"><label for="city" data-t="city"></label>
+      <div class="row" style="margin-top:6px"><input type="search" id="city" placeholder="Daejeon, Paris…" autocomplete="off"><button class="button main" data-t="search"></button></div>
+    </form>
+    <button class="button wide" id="near" data-t="near"></button>
+    <p data-t="popular" style="margin-bottom:0"></p>
+    <div class="pills" id="cities"></div>
+    <div id="where" aria-live="polite"></div>
+    <label class="field"><span data-t="map"></span><select id="mapapp"></select></label>
+    <div class="go"><h2></h2><div></div></div>
+    <div id="places"></div>
+  </section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="vendor/leaflet/leaflet.js" defer></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
