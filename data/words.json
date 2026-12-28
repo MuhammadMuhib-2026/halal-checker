@@ -1,0 +1,245 @@
+{
+ "_help": "terms: what each finding means. level: avoid = pork, blood or alcohol | meat = animal, halal slaughter unknown | ask = source unknown | note = shown, but does not change the result. labels: words to look for in each kind of label. ignore = safe words that contain a risky word. A * in a word stands for any letters.",
+ "terms": {
+  "pork": {
+   "level": "avoid",
+   "en": "Pork"
+  },
+  "lard": {
+   "level": "avoid",
+   "en": "Lard (pork fat)"
+  },
+  "ham": {
+   "level": "avoid",
+   "en": "Ham, bacon or sausage (usually pork)"
+  },
+  "blood": {
+   "level": "avoid",
+   "en": "Blood or blood sausage"
+  },
+  "alcohol": {
+   "level": "avoid",
+   "en": "Alcohol"
+  },
+  "cooking_wine": {
+   "level": "avoid",
+   "en": "Cooking wine"
+  },
+  "drink": {
+   "level": "avoid",
+   "en": "Alcoholic drink"
+  },
+  "beef": {
+   "level": "meat",
+   "en": "Beef"
+  },
+  "beef_fat": {
+   "level": "meat",
+   "en": "Beef fat or bone"
+  },
+  "chicken": {
+   "level": "meat",
+   "en": "Chicken"
+  },
+  "duck_lamb": {
+   "level": "meat",
+   "en": "Duck or lamb"
+  },
+  "broth": {
+   "level": "meat",
+   "en": "Meat broth"
+  },
+  "gelatin": {
+   "level": "ask",
+   "en": "Gelatin or collagen"
+  },
+  "shortening": {
+   "level": "ask",
+   "en": "Shortening, margarine or processed fat"
+  },
+  "emulsifier": {
+   "level": "ask",
+   "en": "Emulsifier or glycerin"
+  },
+  "lecithin": {
+   "level": "note",
+   "en": "Lecithin (often soy)"
+  },
+  "whey": {
+   "level": "ask",
+   "en": "Whey or cheese (rennet)"
+  },
+  "enzymes": {
+   "level": "ask",
+   "en": "Enzymes"
+  },
+  "carmine": {
+   "level": "ask",
+   "en": "Insect red color (carmine)"
+  },
+  "flavoring": {
+   "level": "note",
+   "en": "Flavoring (may use alcohol)"
+  },
+  "cysteine": {
+   "level": "ask",
+   "en": "L-cysteine (E920)"
+  }
+ },
+ "labels": {
+  "ko": {
+   "style": "joined",
+   "titles": ["원재료"],
+   "common": [["설탕", "소금", "정제수", "밀가루", "전분", "식용유", "팜유", "대두유", "옥수수", "감자", "쌀", "우유", "분유", "간장", "물엿", "포도당", "코코아", "효모", "땅콩", "아몬드"]],
+   "ignore": ["돼지감자", "당알코올", "당알콜", "무알코올", "무알콜", "비알코올", "포도주스", "햄프", "청주시", "충북청주", "충청북도청주", "크럼블", "돈나물", "식물성쇼트닝", "식물성유화제", "식물성글리세린", "대두레시틴", "해바라기레시틴"],
+   "words": {
+    "pork": ["돼지고기", "돼지", "돈육", "돈까스", "돈가스", "돈골", "돈피", "삼겹", "족발"],
+    "lard": ["돈지", "라드유", "라드"],
+    "ham": ["베이컨", "소시지", "햄", "스팸", "페퍼로니", "살라미"],
+    "blood": ["선지", "순대", "혈장"],
+    "alcohol": ["주정", "알코올", "알콜", "에탄올"],
+    "cooking_wine": ["맛술", "미림"],
+    "drink": ["청주", "소주", "맥주", "와인", "포도주", "럼주", "럼", "위스키", "브랜디", "막걸리", "탁주", "리큐르"],
+    "beef": ["쇠고기", "소고기", "우육", "비프"],
+    "beef_fat": ["우지", "우골", "사골"],
+    "chicken": ["닭고기", "계육", "치킨", "닭"],
+    "duck_lamb": ["오리고기", "양고기"],
+    "broth": ["육수"],
+    "gelatin": ["젤라틴", "콜라겐"],
+    "shortening": ["쇼트닝", "가공유지", "마가린"],
+    "emulsifier": ["유화제", "글리세린", "글리세라이드"],
+    "lecithin": ["레시틴"],
+    "whey": ["유청", "치즈"],
+    "enzymes": ["효소제"],
+    "carmine": ["코치닐", "카민"],
+    "flavoring": ["향료"]
+   },
+   "shared": ["혼입", "(?:같은|동일한?)(?:제조)?시설", "제조시설"],
+   "shared_sentence": "(?:본|이)\\s*제품은[^.•·]{0,200}?시설"
+  },
+  "latin": {
+   "style": "words",
+   "titles": ["ingredients", "ingredient", "zutaten", "ingredientes", "ingredienti", "ingredienten", "ingredienser", "ingredients list", "komposisi", "bahan-bahan", "ramuan", "icindekiler"],
+   "common": [["sugar", "salt", "water", "wheat", "flour", "oil", "starch", "milk", "corn", "rice", "potato", "potatoes", "cocoa", "yeast", "soy", "oats", "peanuts", "syrup", "palm"], ["sucre", "sel", "eau", "ble", "farine", "huile", "amidon", "lait", "mais", "riz", "cacao", "levure", "soja", "sirop", "palme"], ["zucker", "salz", "speisesalz", "wasser", "weizen", "weizenmehl", "ol", "palmol", "sonnenblumenol", "starke", "milch", "mais", "reis", "kakao", "kakaobutter", "hefe", "soja"], ["azucar", "sal", "agua", "trigo", "harina", "aceite", "almidon", "leche", "maiz", "arroz", "cacao", "levadura", "soja"], ["zucchero", "sale", "acqua", "grano", "frumento", "farina", "olio", "amido", "latte", "mais", "riso", "cacao", "lievito", "soia"], ["acucar", "sal", "agua", "trigo", "farinha", "oleo", "amido", "leite", "milho", "arroz", "cacau", "fermento", "soja"], ["suiker", "zout", "water", "tarwe", "tarwebloem", "olie", "zetmeel", "melk", "mais", "rijst", "cacao", "gist", "soja"], ["gula", "garam", "air", "gandum", "tepung", "minyak", "kanji", "pati", "susu", "jagung", "beras", "kakao", "koko", "ragi", "kedelai", "soya"], ["seker", "tuz", "su", "bugday", "un", "unu", "yag", "yagi", "nisasta", "sut", "misir", "pirinc", "kakao", "maya", "soya"], ["socker", "salt", "vatten", "vete", "vetemjol", "olja", "starkelse", "mjolk", "majs", "ris", "kakao", "jast"], ["sukker", "salt", "vand", "vann", "hvede", "hvedemel", "hvete", "hvetemel", "olie", "olje", "stivelse", "maelk", "melk", "majs", "mais", "ris", "kakao", "gaer", "gjaer"]],
+   "ignore": ["alcohol free", "alcohol-free", "non alcoholic", "sans alcool", "alkoholfrei", "sin alcohol", "senza alcol", "analcolico", "sem alcool", "alcoholvrij", "tanpa alkohol", "bebas alkohol", "alkolsuz", "alkoholfri", "sugar alcohol", "sugar alcohols", "wine vinegar", "vinaigre de vin", "weinessig", "rotweinessig", "weissweinessig", "vinagre de vino", "aceto di vino", "vinagre de vinho", "wijnazijn", "vinvinager", "vineddike", "cream of tartar", "ham madde", "fish gelatin", "fish gelatine", "gelatine de poisson", "fischgelatine", "gelatina de pescado", "gelatina di pesce", "root beer", "ginger beer", "ginger ale", "turkey ham", "turkey bacon", "beef bacon", "vegetable shortening", "vegetable margarine", "vegetable glycerin", "vegetable glycerine", "soy lecithin", "soya lecithin", "sunflower lecithin", "sojalecithin", "vegan cheese", "ghost pepper"],
+   "shared": ["may (?:also )?contain", "may be present", "traces? of", "(?:made|produced|manufactured|packed|prepared|processed) (?:in|on) (?:a|an|the|equipment)", "peut contenir", "traces? (?:eventuelles? )?de", "fabrique dans", "kann (?:auch )?(?:spuren|andere)", "spuren von", "puede contener", "trazas de", "puo contenere", "tracce di", "pode conter", "vestigios de", "kan (?:sporen|spor|innehalla|indeholde|inneholde)", "sporen van", "mungkin mengandungi?", "diproduksi (?:di|dengan|menggunakan)"],
+   "stop": ["contains", "contient", "enthalt", "contiene", "contem", "bevat", "mengandungi?", "innehaller", "indeholder", "inneholder"],
+   "words": {
+    "pork": ["pork", "pig", "pigs", "swine", "porc", "porcine", "cochon", "schwein*", "cerdo", "porcino", "puerco", "maiale", "suino", "suina", "suini", "porco", "suino*", "varken*", "babi", "khinzir", "domuz", "flask*", "gris*", "svin*", "pancetta", "prosciutto", "chorizo", "guanciale", "porchetta"],
+    "lard": ["lard", "saindoux", "lardons", "schmalz", "griebenschmalz", "manteca de cerdo", "strutto", "banha", "reuzel", "lemak babi", "ister", "grisefett", "flott"],
+    "ham": ["ham", "hams", "bacon", "sausage", "sausages", "pepperoni", "salami", "salame", "jambon", "saucisse*", "saucisson", "schinken*", "speck", "wurst", "*wurst", "wurstchen", "jamon", "tocino", "tocineta", "salchicha*", "salchichon", "mortadela", "mortadella", "prosciutto cotto", "salsiccia", "salsicce", "wurstel", "presunto", "salsicha*", "linguica", "spek", "worst", "worstje*", "sosis", "sosej", "ham babi", "pastirma", "skinka", "skinke", "korv", "polse*", "frankfurter*", "hot dog"],
+    "blood": ["blood", "blood plasma", "sang", "boudin", "blut", "blutplasma", "blutwurst", "sangre", "morcilla", "sangue", "bloed", "darah", "kan plazmasi", "blod"],
+    "alcohol": ["alcohol", "ethanol", "ethyl alcohol", "alcool", "alkohol*", "athanol", "etanol", "alcohol etilico", "alcol", "alcool etilico", "alkol", "etil alkol"],
+    "cooking_wine": ["cooking wine", "rice wine", "mirin", "vin de cuisine", "kochwein", "vino de cocina", "arak masak", "sake"],
+    "drink": ["wine", "red wine", "white wine", "beer", "rum", "whisky", "whiskey", "brandy", "cognac", "vodka", "liqueur", "liquor", "champagne", "sherry", "marsala", "kirsch", "amaretto", "vin", "vin rouge", "vin blanc", "biere", "rhum", "eau de vie", "wein", "rotwein", "weisswein", "weinbrand", "bier", "likor", "rotweinpulver", "vino", "cerveza", "ron", "licor", "birra", "liquore", "vinho", "cerveja", "wijn", "rode wijn", "witte wijn", "likeur", "sarap", "bira", "ol starkol", "konjak", "portwein", "porto"],
+    "beef": ["beef", "veal", "boeuf", "veau", "rindfleisch", "rinder*", "rind", "kalb*", "ternera", "vacuno", "carne de res", "manzo", "bovino", "bovina", "vitello", "carne bovina", "vitela", "rundvlees", "runder*", "kalfs*", "daging sapi", "daging lembu", "sapi", "lembu", "sigir", "dana", "notkott", "not*kott", "oksekod", "okse*", "storfe*", "meat", "viande", "fleisch", "carne", "carni", "vlees", "daging", "et suyu", "kott", "kjott", "kod"],
+    "beef_fat": ["beef fat", "beef tallow", "tallow", "suet", "suif", "graisse de boeuf", "rindertalg", "talg", "rinderfett", "sebo", "grasa de vacuno", "sego", "rundvet", "lemak sapi", "lemak lembu", "sigir yagi", "animal fat", "animal fats", "graisse animale", "graisses animales", "tierische fette", "tierisches fett", "grasa animal", "grassi animali", "gordura animal", "dierlijk vet", "lemak hewani", "lemak haiwan", "hayvansal yag"],
+    "chicken": ["chicken", "poultry", "poulet", "volaille", "huhn", "huhner*", "hahnchen*", "geflugel*", "pollo", "pollame", "frango", "galinha", "kip", "kippen*", "kipfilet", "gevogelte", "ayam", "tavuk", "pilic", "kyckling*", "kylling*", "turkey meat", "turkey", "dinde", "truthahn*", "puten*", "pavo", "tacchino", "peru", "kalkoen*", "kalkun*"],
+    "duck_lamb": ["duck", "lamb", "mutton", "goat", "canard", "agneau", "mouton", "ente", "enten*", "lamm*", "hammel*", "pato", "cordero", "anatra", "agnello", "cordeiro", "eend", "lamsvlees", "bebek", "domba", "kambing", "ordek", "kuzu", "lam", "lammkott"],
+    "broth": ["meat broth", "meat extract", "meat stock", "chicken broth", "beef broth", "bouillon de viande", "extrait de viande", "fleischextrakt", "fleischbruhe", "caldo de carne", "extracto de carne", "brodo di carne", "estratto di carne", "vleesextract", "kaldu", "kaldu daging"],
+    "gelatin": ["gelatin", "gelatine", "gelatina", "*gelatine", "gelatin sapi", "jelatin", "gelatin*", "collagen", "collagene", "kollagen", "colageno", "kolagen", "e441"],
+    "shortening": ["shortening", "margarine", "margarina", "margarin", "matiere grasse", "mantequilla vegetal", "lemak reroti"],
+    "emulsifier": ["emulsifier", "emulsifiers", "emulsifiant", "emulsifiants", "emulgator*", "emulgent*", "emulgente", "emulgentes", "emulsionante", "emulsionantes", "emulsionanti", "emulgador", "pengemulsi", "pengelmulsi", "emulgator nabati", "emulgatorer", "emulgeringsmedel", "emulgator", "mono- and diglycerides", "monoglycerides", "diglycerides", "mono*glyceride*", "glycerin", "glycerine", "glycerol", "glicerina", "gliserin", "gliserol", "e422", "e470*", "e471", "e472*", "e473", "e475", "e476", "e477", "e481", "e482", "e491", "e542"],
+    "lecithin": ["lecithin", "lecithins", "lecithine", "lecithines", "lecitina", "lecitine", "lesitin", "lecitin", "e322"],
+    "whey": ["whey", "cheese", "cheddar", "mozzarella", "parmesan", "rennet", "lactoserum", "fromage", "presure", "molke*", "sussmolke*", "kase", "*kase", "lab", "suero de leche", "suero lacteo", "queso", "cuajo", "siero di latte", "siero", "formaggio", "caglio", "soro de leite", "queijo", "coalho", "wei", "weipoeder", "kaas", "stremsel", "dadih", "keju", "peynir", "peynir alti suyu", "vassle*", "ost", "valle*", "myse*", "lope"],
+    "enzymes": ["enzyme", "enzymes", "enzyme*", "enzimas", "enzimi", "enzymen", "enzim", "enzimler"],
+    "carmine": ["carmine", "cochineal", "carmines", "cochenille", "carmin", "karmin", "echtes karmin", "carmin de cochinilla", "cochinilla", "carminio", "cocciniglia", "cochonilha", "karmijn", "e120", "e 120"],
+    "cysteine": ["l-cysteine", "cysteine", "l-cystein", "cystein", "l-cisteina", "cisteina", "sistein", "e920"],
+    "flavoring": ["flavor", "flavors", "flavour", "flavours", "flavoring", "flavorings", "flavouring", "flavourings", "arome", "aromes", "aroma", "aromen", "aromas", "aromi", "aromatizante*", "vanilla extract", "perisa", "perasa", "aromasi", "aromer", "arom", "aromastof*"]
+   }
+  },
+  "ja": {
+   "style": "joined",
+   "titles": ["原材料"],
+   "common": [["砂糖", "食塩", "小麦粉", "小麦", "植物油脂", "でん粉", "澱粉", "牛乳", "米", "大豆", "馬鈴薯", "じゃがいも", "ばれいしょ", "しょうゆ", "水あめ", "ぶどう糖", "カカオ", "全粉乳", "とうもろこし"]],
+   "ignore": ["アルコール不使用", "ノンアルコール", "糖アルコール", "酒石酸", "大豆レシチン", "大豆由来レシチン", "植物性ショートニング", "クランブル", "スクランブル"],
+   "shared_sentence": "(?:本|この)(?:製)?品[^。]{0,120}?(?:工場|設備|ライン)[^。]{0,60}",
+   "shared": ["混入", "製造(?:工場|設備|ライン)で"],
+   "words": {
+    "pork": ["豚", "ポーク", "とんかつ", "チャーシュー", "叉焼"],
+    "lard": ["ラード"],
+    "ham": ["ハム", "ベーコン", "ソーセージ", "ウインナー", "サラミ", "ペパロニ"],
+    "blood": ["血漿", "血液"],
+    "alcohol": ["酒精", "アルコール", "エタノール"],
+    "cooking_wine": ["みりん", "味醂", "料理酒"],
+    "drink": ["洋酒", "清酒", "日本酒", "ワイン", "ラム", "ブランデー", "ウイスキー", "ビール", "リキュール", "酒"],
+    "beef": ["牛肉", "ビーフ", "牛エキス", "肉エキス"],
+    "beef_fat": ["牛脂", "ヘット", "動物油脂", "動物性油脂"],
+    "chicken": ["鶏", "チキン", "鳥肉"],
+    "duck_lamb": ["鴨", "羊肉", "ラム肉"],
+    "broth": ["ブイヨン", "コンソメ", "ガラスープ"],
+    "gelatin": ["ゼラチン", "コラーゲン"],
+    "shortening": ["ショートニング", "マーガリン", "加工油脂"],
+    "emulsifier": ["乳化剤", "グリセリン"],
+    "lecithin": ["レシチン"],
+    "whey": ["ホエイ", "乳清", "チーズ"],
+    "enzymes": ["酵素"],
+    "carmine": ["コチニール", "カルミン"],
+    "cysteine": ["システイン"],
+    "flavoring": ["香料"]
+   }
+  },
+  "zh": {
+   "style": "joined",
+   "titles": ["配料", "原料", "成分"],
+   "common": [["白砂糖", "白糖", "砂糖", "食用盐", "食用鹽", "食盐", "鹽", "盐", "饮用水", "水", "小麦粉", "小麥粉", "面粉", "麵粉", "淀粉", "澱粉", "植物油", "棕榈油", "棕櫚油", "大豆", "大米", "玉米", "马铃薯", "馬鈴薯", "酱油", "醬油", "奶粉", "可可"]],
+   "ignore": ["无酒精", "無酒精", "不含酒精", "酒石酸", "大豆磷脂", "大豆卵磷脂", "植物起酥油", "鸡蛋", "雞蛋", "植物奶油"],
+   "shared": ["可能含有", "可能含", "此生产线", "本生产线", "同一生产线", "该生产线", "此生產線", "本生產線", "同一生產線", "同一工厂", "同一工廠"],
+   "stop": ["配料", "原料"],
+   "words": {
+    "pork": ["猪", "豬", "叉烧", "叉燒"],
+    "lard": ["猪油", "豬油"],
+    "ham": ["火腿", "培根", "香肠", "香腸", "腊肠", "臘腸", "腊肉", "臘肉", "热狗", "熱狗"],
+    "blood": ["血粉", "血浆", "血漿"],
+    "alcohol": ["酒精", "乙醇"],
+    "cooking_wine": ["料酒", "黄酒", "黃酒", "米酒", "味淋", "味醂"],
+    "drink": ["白酒", "葡萄酒", "红酒", "紅酒", "啤酒", "朗姆酒", "白兰地", "白蘭地", "威士忌", "酒"],
+    "beef": ["牛肉"],
+    "beef_fat": ["牛油", "牛脂", "牛骨", "动物油", "動物油"],
+    "chicken": ["鸡", "雞"],
+    "duck_lamb": ["鸭", "鴨", "羊肉"],
+    "broth": ["肉汤", "肉湯", "高汤", "高湯", "肉精"],
+    "gelatin": ["明胶", "明膠", "吉利丁", "胶原蛋白", "膠原蛋白"],
+    "shortening": ["起酥油", "人造奶油", "人造黄油", "氢化油", "氫化油"],
+    "emulsifier": ["乳化剂", "乳化劑", "单甘酯", "單甘酯", "单硬脂酸甘油酯", "甘油"],
+    "lecithin": ["磷脂"],
+    "whey": ["乳清", "奶酪", "芝士", "干酪", "乾酪", "起司"],
+    "enzymes": ["酶制剂", "酶製劑", "酵素"],
+    "carmine": ["胭脂虫红", "胭脂蟲紅", "胭脂红酸"],
+    "cysteine": ["半胱氨酸"],
+    "flavoring": ["香精", "香料"]
+   }
+  },
+  "ru": {
+   "style": "words",
+   "titles": ["состав"],
+   "common": [["сахар", "соль", "вода", "мука", "масло", "крахмал", "молоко", "кукуруза", "рис", "какао", "дрожжи", "соя", "картофель", "пшеничная"]],
+   "ignore": ["без алкоголя", "безалкогольный", "безалкогольное", "винный уксус", "винная кислота", "соевый лецитин", "подсолнечный лецитин"],
+   "shared": ["может содержать", "возможн\\w* (?:наличие|следы|содержание)", "следы", "на предприятии"],
+   "stop": ["содержит"],
+   "words": {
+    "pork": ["свин*"],
+    "lard": ["сало", "шпик", "лярд", "смалец"],
+    "ham": ["ветчин*", "бекон*", "колбас*", "сосиск*", "сардельк*", "салями"],
+    "blood": ["кровь", "крови", "кровян*"],
+    "alcohol": ["алкогол*", "спирт", "спирта", "этанол", "этиловый"],
+    "cooking_wine": ["рисовое вино", "мирин"],
+    "drink": ["вино", "вина", "пиво", "ром", "виски", "коньяк", "бренди", "водка", "ликер", "ликёр"],
+    "beef": ["говя*", "телят*", "мясо"],
+    "beef_fat": ["говяжий жир", "животный жир", "жир животный"],
+    "chicken": ["курица", "курицы", "курин*", "цыпл*", "индейк*", "птица", "птицы"],
+    "duck_lamb": ["утка", "утин*", "баранина", "баран*", "ягнят*"],
+    "broth": ["бульон*"],
+    "gelatin": ["желатин*", "коллаген*", "е441", "e441"],
+    "shortening": ["маргарин*", "шортенинг", "кулинарный жир"],
+    "emulsifier": ["эмульгатор*", "глицерин*", "моноглицерид*", "диглицерид*", "е471", "e471", "е472*", "e472*", "е422", "e422", "е476", "e476"],
+    "lecithin": ["лецитин*", "е322", "e322"],
+    "whey": ["сыворотк*", "сывороточн*", "сыр", "сыра", "сырный", "сычужн*"],
+    "enzymes": ["фермент*"],
+    "carmine": ["кармин*", "кошенил*", "е120", "e120"],
+    "cysteine": ["цистеин*", "е920", "e920"],
+    "flavoring": ["ароматизатор*", "ванилин натуральный"]
+   }
+  }
+ }
+}
