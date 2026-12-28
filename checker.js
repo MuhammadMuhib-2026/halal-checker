@@ -119,25 +119,56 @@ export function check(lines, kind, extra = []) {
 
 // Returns [answer, reason]. The answer is "no", "unsure" or "halal".
 //
-// "halal" needs proof that the list was really read: its title, common ingredients in a
+// "halal" needs proof that the whole list was really read: its title, common ingredients in a
 // language the app knows, and no garbled lines. Otherwise a bad photo would look halal.
-export function verdict(findings, lines, kind, blurry = 0, halalLogo = false) {
-  const levels = new Set(findings.map(f => f.level));
-  if (!hasIngredients(lines, kind)) return ["unsure", "unreadable"];
+export function verdict(findings, lines, kind, blurry = 0, halalLogo = false, cut = false) {
+  const levels = new Set(findings.map(f => f.level)), read = howMuch(lines, kind);
+  if (read === "nothing") return ["unsure", "unreadable"];
   if (levels.has("avoid")) return ["no", "avoid"];
   if (halalLogo) return ["halal", "logo"];
   for (const level of ["meat", "ask", "shared"]) if (levels.has(level)) return ["unsure", level];
+  if (read === "part") return ["unsure", "partial"];
+  if (cut) return ["unsure", "cut"];
   return blurry ? ["unsure", "blurry"] : ["halal", "clear"];
 }
 
-export function hasIngredients(lines, kind) {
+// How many common ingredients were read, in the language that fits best?
+export function commonWords(lines, kind) {
   const label = LABELS[kind];
+  if (label.style === "joined") { const text = squash(lines.join("")); return label.common[0].filter(w => text.includes(w)).length; }
+  const words = wordsIn(plain(lines.join(" ")));
+  return Math.max(...label.common.map(list => list.filter(w => words.has(w)).length));
+}
+
+// "all": the title and some ingredients. "part": three ingredients without the title, for
+// example the back of a can. "nothing": no ingredient list.
+export function howMuch(lines, kind) {
+  const label = LABELS[kind], common = commonWords(lines, kind);
+  let titled;
   if (label.style === "joined") {
     const text = squash(lines.join(""));
-    return label.titles.some(t => text.includes(t) || (t.length > 2 && close(t, text))) && label.common[0].some(w => text.includes(w));
+    titled = label.titles.some(t => text.includes(t) || (t.length > 2 && close(t, text)));
+  } else {
+    const text = plain(lines.join(" ")), words = wordsIn(text);
+    titled = label.titles.some(t => pattern(t).test(text) || (t.length >= 8 && [...words].some(w => mistakes(plain(t), w, false) <= 1)));
   }
-  const text = plain(lines.join(" ")), words = wordsIn(text);
-  const titled = label.titles.some(t => pattern(t).test(text) || (t.length >= 8 && [...words].some(w => mistakes(plain(t), w, false) <= 1)));
-  // Two common words of ONE language, so a list in an unknown language is never called halal.
-  return titled && label.common.some(list => new Set(list.filter(w => words.has(w))).size >= 2);
+  // With letters from A to Z, two words of ONE language, so an unknown language is never called halal.
+  if (titled && common >= (label.style === "joined" ? 1 : 2)) return "all";
+  return common >= 3 ? "part" : "nothing";
+}
+export const hasIngredients = (lines, kind) => howMuch(lines, kind) !== "nothing";
+
+// Do two photos show the same product? Photos taken around a can share pieces of text.
+// Returns the part of the shorter text that is also in the other one, from 0 to 1.
+export function overlap(a, b) {
+  const pieces = lines => {
+    const found = new Set();
+    for (const line of lines) {
+      const text = squash(line).toLowerCase(), n = /[a-zа-я]/.test(text) ? 8 : 5;
+      for (let i = 0; i + n <= text.length; i++) found.add(text.slice(i, i + n));
+    }
+    return found;
+  };
+  const [p, q] = [pieces(a), pieces(b)].sort((x, y) => x.size - y.size);
+  return p.size < 12 ? 0 : [...p].filter(x => q.has(x)).length / p.size;
 }

@@ -77,7 +77,10 @@
    "auto": "Find it automatically",
    "remove": "Remove",
    "install": "Install this app",
-   "ioshint": "On iPhone: tap Share, then Add to Home Screen."
+   "ioshint": "On iPhone: tap Share, then Add to Home Screen.",
+   "partial": "What I read looks fine, but I didn't see the start of the list. Add a photo of the other side.",
+   "joined": "{n} photos of the same product, read together",
+   "cut": "The list goes on around the side. Turn the pack and add more photos."
   },
   "terms": {
    "pork": "Pork",
@@ -181,7 +184,10 @@
    "auto": "خود معلوم کریں",
    "remove": "ہٹائیں",
    "install": "یہ ایپ انسٹال کریں",
-   "ioshint": "آئی فون پر: Share دبائیں، پھر Add to Home Screen۔"
+   "ioshint": "آئی فون پر: Share دبائیں، پھر Add to Home Screen۔",
+   "partial": "جو پڑھا وہ ٹھیک ہے، مگر فہرست کا شروع نظر نہیں آیا۔ دوسری طرف کی تصویر بھی شامل کریں۔",
+   "joined": "ایک ہی چیز کی {n} تصاویر، ایک ساتھ پڑھی گئیں",
+   "cut": "فہرست دوسری طرف تک جاتی ہے۔ پیک گھما کر مزید تصاویر شامل کریں۔"
   },
   "terms": {
    "pork": "سور کا گوشت",
@@ -285,7 +291,10 @@
    "auto": "자동으로 찾기",
    "remove": "삭제",
    "install": "앱 설치하기",
-   "ioshint": "아이폰: 공유를 누른 뒤 홈 화면에 추가를 누르세요."
+   "ioshint": "아이폰: 공유를 누른 뒤 홈 화면에 추가를 누르세요.",
+   "partial": "읽은 부분은 괜찮지만 원재료명의 시작을 보지 못했어요. 다른 쪽 사진도 추가하세요.",
+   "joined": "같은 제품 사진 {n}장을 함께 읽었어요",
+   "cut": "원재료 목록이 옆면으로 이어져요. 제품을 돌려서 사진을 더 추가하세요."
   },
   "terms": {
    "pork": "돼지고기",
@@ -389,7 +398,10 @@
    "auto": "اكتشاف تلقائي",
    "remove": "إزالة",
    "install": "ثبّت التطبيق",
-   "ioshint": "على iPhone: اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية."
+   "ioshint": "على iPhone: اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية.",
+   "partial": "ما قرأته يبدو جيدًا، لكنني لم أرَ بداية القائمة. أضف صورة للجانب الآخر.",
+   "joined": "{n} صور للمنتج نفسه، قُرئت معًا",
+   "cut": "القائمة تستمر على الجانب. أدر العبوة وأضف صورًا أخرى."
   },
   "terms": {
    "pork": "لحم خنزير",
@@ -493,7 +505,10 @@
    "auto": "Temukan otomatis",
    "remove": "Hapus",
    "install": "Pasang aplikasi ini",
-   "ioshint": "Di iPhone: ketuk Bagikan, lalu Tambah ke Layar Utama."
+   "ioshint": "Di iPhone: ketuk Bagikan, lalu Tambah ke Layar Utama.",
+   "partial": "Yang terbaca tampak aman, tetapi awal daftarnya tidak terlihat. Tambahkan foto sisi lainnya.",
+   "joined": "{n} foto produk yang sama, dibaca bersama",
+   "cut": "Daftarnya berlanjut ke samping. Putar kemasan dan tambahkan foto lagi."
   },
   "terms": {
    "pork": "Babi",
@@ -597,7 +612,10 @@
    "auto": "Cari secara automatik",
    "remove": "Buang",
    "install": "Pasang aplikasi ini",
-   "ioshint": "Di iPhone: ketik Kongsi, kemudian Tambah ke Skrin Utama."
+   "ioshint": "Di iPhone: ketik Kongsi, kemudian Tambah ke Skrin Utama.",
+   "partial": "Apa yang dibaca nampak baik, tetapi permulaan senarai tidak kelihatan. Tambah gambar sisi lain.",
+   "joined": "{n} gambar produk yang sama, dibaca bersama",
+   "cut": "Senarai bersambung ke sisi. Pusingkan bungkusan dan tambah gambar lagi."
   },
   "terms": {
    "pork": "Babi",
@@ -701,7 +719,10 @@
    "auto": "Otomatik bul",
    "remove": "Kaldır",
    "install": "Uygulamayı yükle",
-   "ioshint": "iPhone'da: Paylaş'a, sonra Ana Ekrana Ekle'ye dokunun."
+   "ioshint": "iPhone'da: Paylaş'a, sonra Ana Ekrana Ekle'ye dokunun.",
+   "partial": "Okuduğum kısım iyi görünüyor, ama listenin başını görmedim. Diğer tarafın fotoğrafını da ekleyin.",
+   "joined": "Aynı ürünün {n} fotoğrafı birlikte okundu",
+   "cut": "Liste yan tarafta devam ediyor. Paketi çevirip başka fotoğraflar ekleyin."
   },
   "terms": {
    "pork": "Domuz eti",
@@ -805,7 +826,10 @@
    "auto": "স্বয়ংক্রিয়ভাবে খুঁজুন",
    "remove": "সরান",
    "install": "অ্যাপটি ইনস্টল করুন",
-   "ioshint": "আইফোনে: Share চাপুন, তারপর Add to Home Screen।"
+   "ioshint": "আইফোনে: Share চাপুন, তারপর Add to Home Screen।",
+   "partial": "যা পড়েছি ঠিক মনে হচ্ছে, কিন্তু তালিকার শুরু দেখিনি। অন্য পাশের ছবিও যোগ করুন।",
+   "joined": "একই পণ্যের {n}টি ছবি একসঙ্গে পড়া হয়েছে",
+   "cut": "তালিকাটি পাশের দিকে চলে গেছে। প্যাকেট ঘুরিয়ে আরও ছবি যোগ করুন।"
   },
   "terms": {
    "pork": "শূকরের মাংস",
@@ -909,7 +933,10 @@
    "auto": "अपने आप पता करें",
    "remove": "हटाएँ",
    "install": "यह ऐप इंस्टॉल करें",
-   "ioshint": "iPhone पर: Share दबाएँ, फिर Add to Home Screen।"
+   "ioshint": "iPhone पर: Share दबाएँ, फिर Add to Home Screen।",
+   "partial": "जो पढ़ा वह ठीक लगता है, पर सूची की शुरुआत नहीं दिखी। दूसरी तरफ़ की फ़ोटो भी जोड़ें।",
+   "joined": "एक ही चीज़ की {n} फ़ोटो, साथ में पढ़ी गईं",
+   "cut": "सूची बगल की तरफ़ जारी है। पैक घुमाकर और फ़ोटो जोड़ें।"
   },
   "terms": {
    "pork": "सूअर का मांस",
@@ -1013,7 +1040,10 @@
    "auto": "Avtomatik aniqlash",
    "remove": "Olib tashlash",
    "install": "Ilovani oʻrnatish",
-   "ioshint": "iPhoneda: Share, keyin Add to Home Screen tugmasini bosing."
+   "ioshint": "iPhoneda: Share, keyin Add to Home Screen tugmasini bosing.",
+   "partial": "Oʻqiganim yaxshi koʻrinadi, lekin roʻyxat boshini koʻrmadim. Boshqa tomonini ham suratga oling.",
+   "joined": "Bitta mahsulotning {n} ta surati birga oʻqildi",
+   "cut": "Roʻyxat yon tomonda davom etadi. Qadoqni aylantirib, yana suratlar qoʻshing."
   },
   "terms": {
    "pork": "Choʻchqa goʻshti",
@@ -1117,7 +1147,10 @@
    "auto": "Определить автоматически",
    "remove": "Удалить",
    "install": "Установить приложение",
-   "ioshint": "На iPhone: нажмите «Поделиться», затем «На экран Домой»."
+   "ioshint": "На iPhone: нажмите «Поделиться», затем «На экран Домой».",
+   "partial": "Прочитанное выглядит нормально, но начала списка не видно. Добавьте фото другой стороны.",
+   "joined": "Фото одного продукта, прочитаны вместе: {n}",
+   "cut": "Список продолжается сбоку. Поверните упаковку и добавьте ещё фото."
   },
   "terms": {
    "pork": "Свинина",
@@ -1221,7 +1254,10 @@
    "auto": "Détecter automatiquement",
    "remove": "Retirer",
    "install": "Installer l'appli",
-   "ioshint": "Sur iPhone : touchez Partager, puis Sur l'écran d'accueil."
+   "ioshint": "Sur iPhone : touchez Partager, puis Sur l'écran d'accueil.",
+   "partial": "Ce que j'ai lu semble correct, mais je n'ai pas vu le début de la liste. Ajoutez une photo de l'autre côté.",
+   "joined": "{n} photos du même produit, lues ensemble",
+   "cut": "La liste continue sur le côté. Tournez le produit et ajoutez d'autres photos."
   },
   "terms": {
    "pork": "Porc",
@@ -1325,7 +1361,10 @@
    "auto": "自动识别",
    "remove": "移除",
    "install": "安装此应用",
-   "ioshint": "在 iPhone 上：点按“共享”，然后点按“添加到主屏幕”。"
+   "ioshint": "在 iPhone 上：点按“共享”，然后点按“添加到主屏幕”。",
+   "partial": "读到的部分看起来没问题，但没有看到配料表的开头。请添加另一侧的照片。",
+   "joined": "同一产品的 {n} 张照片，已合并读取",
+   "cut": "配料表延续到侧面。请转动包装，再添加几张照片。"
   },
   "terms": {
    "pork": "猪肉",

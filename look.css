@@ -51,6 +51,8 @@ label.field {display: block; margin: 14px 0} label.field span {display: block; m
 .go a:nth-child(2)::after {animation-delay: .25s} .go a:nth-child(3)::after {animation-delay: .5s}
 .button:active, .drop:active, .pills button:active, .go a:active {transform: scale(.96)} .button, .drop, .pills button {transition: background .2s, transform .15s}
 .drop svg {animation: bob 2.4s ease-in-out infinite alternate} .drop + .drop svg {animation-delay: -1.2s} .go img {animation: bob 2.2s ease-in-out infinite alternate} .go a:nth-child(2) img {animation-delay: -.8s} .go a:nth-child(3) img {animation-delay: -1.5s}
+.tick.look {border: 1px solid var(--brass); border-radius: 12px; padding: 10px 12px; background: rgba(214, 165, 72, .18); color: var(--glow); font-weight: 600}
+.card small {display: block; margin-top: 4px; opacity: .9}
 .pick {display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0}
 .drop {display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 10px; border-radius: 16px; border: 2px dashed var(--brass); background: rgba(18, 74, 61, .75); text-align: center; cursor: pointer; font-weight: 600}
 .drop:hover, .drop.over {background: #17604f} .drop svg {width: 38px; height: 38px; stroke: var(--glow); fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round}

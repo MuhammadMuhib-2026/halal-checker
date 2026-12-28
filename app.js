@@ -1,5 +1,5 @@
 // The page: languages, photos, results and restaurants.
-import {check, hasIngredients, useWords, verdict} from "./checker.js";
+import {check, commonWords, hasIngredients, howMuch, overlap, useWords, verdict} from "./checker.js";
 import {cityAt, findCity, findPlaces, km, mapsFor, placeLink, searchLink} from "./places.js";
 import * as marks from "./marks.js";
 
@@ -81,21 +81,22 @@ function addPhotos(files) {
   showResults();
 }
 
-async function readPhoto(photo) {
+async function readPhoto(photo, only) {
   if (!photos.includes(photo)) return;
-  const pack = $("pack").value, file = {key: photo.key, blob: photo.blob};
+  const pack = $("pack").value, letter = only || letters(), file = {key: photo.key, blob: photo.blob};
   Object.assign(photo, {lines: null, failed: false, edited: null, closer: false});
   showResults();
   try {
-    let got = await ask({task: "read", kind: letters(), order: ORDER, file});
+    let got = await ask({task: "read", kind: letter, order: ORDER, file});
     // The quick look is usually enough. Look again only when it can't give an answer.
-    const reason = verdict(check(got.lines, got.kind, got.extra), got.lines, got.kind, got.blurry)[1];
-    if (reason === "unreadable" || reason === "blurry") {
+    const reason = verdict(check(got.lines, got.kind, got.extra), got.lines, got.kind, got.blurry, false, cutOff([got], got.kind))[1];
+    if (["unreadable", "blurry", "partial", "cut"].includes(reason)) {
       photo.closer = true;
       showResults();
-      const more = await ask({task: "read", kind: letters(), order: ORDER, file, careful: true});
+      const more = await ask({task: "read", kind: letter, order: ORDER, file, careful: true});
       got = more.kind !== got.kind ? more
-        : {...got, lines: [...got.lines, ...more.lines], extra: [...got.extra, ...more.extra], blurry: Math.min(got.blurry, more.blurry)};
+        : {...got, lines: [...got.lines, ...more.lines], extra: [...got.extra, ...more.extra], blurry: Math.min(got.blurry, more.blurry),
+            cut: commonWords(more.lines, more.kind) ? more.cut : got.cut};
     }
     if (hasIngredients(got.lines, got.kind)) {
       const kind = got.kind === "ja" ? "zh" : got.kind;
@@ -107,29 +108,68 @@ async function readPhoto(photo) {
     console.warn(e);
     photo.failed = true;
   }
+  if (!only) matchPhotos();
   showResults();
+}
+
+// Several photos: do they show one product? Look for text that they share. The person can
+// always change the answer with the tick box.
+let decided = false;
+function matchPhotos() {
+  if (decided || photos.length < 2 || photos.some(p => !p.lines && !p.failed)) return;
+  const good = photos.filter(p => p.lines), group = new Set(good.slice(0, 1));
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const p of good) if (!group.has(p) && [...group].some(q => overlap(p.lines, q.lines) > .2)) { group.add(p); grew = true; }
+  }
+  const whole = photos.filter(p => p.lines && howMuch(p.lines, p.kind) === "all").length;
+  $("same").checked = group.size === photos.length && whole < photos.length; // complete lists stay apart: maybe two flavours
+  if ($("same").checked) sameLetters();
+}
+
+// Photos of one product have one language. Read again any photo that was taken for another one.
+function sameLetters() {
+  const best = photos.filter(p => p.lines).sort((a, b) => commonWords(b.lines, b.kind) - commonWords(a.lines, a.kind))[0];
+  for (const p of photos) if (p.lines && p.kind !== best.kind && !commonWords(p.lines, p.kind)) turn = turn.then(() => readPhoto(p, best.kind));
 }
 
 function removePhoto(photo) {
   photos.splice(photos.indexOf(photo), 1);
   URL.revokeObjectURL(photo.url);
   together = null;
+  if (photos.length < 2) decided = $("same").checked = false;
   showResults();
 }
 
-// Several photos of one product: use all the text, but judge blur only on the ingredient list.
-const merge = (list, kind) => ({url: list[0].url, kind, lines: list.flatMap(p => p.lines), extra: list.flatMap(p => p.extra),
-  blurry: list.reduce((n, p) => n + (hasIngredients(p.lines, kind) ? p.blurry : 0), 0)});
+// Is a part of the list still missing? One photo can show it all. Several photos around a can must
+// show its start and its end, and share some text, so that nothing between them is missed.
+function cutOff(list, kind) {
+  const useful = list.filter(p => commonWords(p.lines, kind));
+  if (useful.some(p => !p.cut.left && !p.cut.right && howMuch(p.lines, kind) === "all")) return false;
+  if (!useful.some(p => !p.cut.left) || !useful.some(p => !p.cut.right)) return true;
+  const chain = new Set(useful.slice(0, 1));
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const p of useful) if (!chain.has(p) && [...chain].some(q => overlap(p.lines, q.lines) > .1)) { chain.add(p); grew = true; }
+  }
+  return chain.size < useful.length;
+}
+
+// Several photos of one product: use all the text. Only photos with ingredients count for blur,
+// not the front of the pack.
+const merge = (list, kind) => ({url: list[0].url, count: list.length, kind, cut: cutOff(list, kind), lines: list.flatMap(p => p.lines), extra: list.flatMap(p => p.extra),
+  blurry: list.reduce((n, p) => n + (commonWords(p.lines, kind) ? p.blurry : 0), 0)});
 let together = null;
 
 function showResults() {
   const box = $("results"), many = photos.length > 1, same = many && $("same").checked, busy = photos.some(p => !p.lines && !p.failed);
   $("same-row").hidden = !many;
+  $("same-row").classList.toggle("look", many && !same && !busy && photos.some(p => p.lines && howMuch(p.lines, p.kind) !== "all"));
   document.body.classList.toggle("reading", busy);
   let items = photos;
   if (same && !busy) {
     const good = photos.filter(p => p.lines), key = good.map(p => p.key).join();
-    if (good.length && together?.key !== key) together = {key, ...merge(good, good.find(p => hasIngredients(p.lines, p.kind))?.kind || good[0].kind)};
+    if (good.length && together?.key !== key) together = {key, ...merge(good, [...good].sort((a, b) => commonWords(b.lines, b.kind) - commonWords(a.lines, a.kind))[0].kind)};
     items = good.length ? [together] : photos;
   }
   const ids = new Set(items.map(p => p.key));
@@ -163,7 +203,8 @@ function showProduct(item, p, number) {
   // Once the person corrects the text, trust only their version.
   const lines = p.edited === null || p.edited === undefined ? p.lines : p.edited.split("\n");
   const [extra, blurry] = lines === p.lines ? [p.extra, p.blurry] : [[], 0];
-  const findings = check(lines, p.kind, extra), [answer, reason] = verdict(findings, lines, p.kind, blurry, p.logo);
+  const missing = lines === p.lines && (p.count > 1 ? p.cut : cutOff([p], p.kind)); // a person who corrects the text knows better
+  const findings = check(lines, p.kind, extra), [answer, reason] = verdict(findings, lines, p.kind, blurry, p.logo, missing);
   const opened = item.querySelector("details")?.open;
   const groups = ["avoid", "meat", "ask", "shared", "note"].map((level, i) => {
     const chips = findings.filter(f => f.level === level).map(f =>
@@ -171,8 +212,8 @@ function showProduct(item, p, number) {
     return chips && `<div class="group ${level}" style="animation-delay:${.2 + i * .12}s"><h3>${safe(level === "avoid" ? t.no : t["h_" + level])}</h3>${chips}</div>`;
   }).join("");
   item.innerHTML = `<div class="card ${answer}"><div class="mark" aria-hidden="true">${{halal: "✓", unsure: "?", no: "✕"}[answer]}</div>
-    <div><h2>${number ? number + ". " : ""}${safe(t[answer])}</h2>${safe(t[reason === "logo" ? "r_logo" : reason])}</div><img alt="" src="${p.url}">${photos.includes(p) ? `<button class="x" aria-label="${safe(t.remove)}" title="${safe(t.remove)}">×</button>` : ""}</div>
-    ${blurry && !["blurry", "unreadable"].includes(reason) ? `<p class="small">${safe(t.blurry)}</p>` : ""}
+    <div><h2>${number ? number + ". " : ""}${safe(t[answer])}</h2>${safe(t[reason === "logo" ? "r_logo" : reason])}${p.count > 1 ? `<small>${safe(say("joined", {n: p.count}))}</small>` : ""}</div><img alt="" src="${p.url}">${photos.includes(p) ? `<button class="x" aria-label="${safe(t.remove)}" title="${safe(t.remove)}">×</button>` : ""}</div>
+    ${blurry && !["blurry", "unreadable", "partial", "cut"].includes(reason) ? `<p class="small">${safe(t.blurry)}</p>` : ""}
     ${reason === "unreadable" ? `<p>${safe(t.packhint)}</p>${findings.length ? `<p>${safe(t.elsewhere)}</p>` : ""}` : ""}${groups}
     <label class="tick"><input type="checkbox" ${p.logo ? "checked" : ""}><span>${safe(t.logo)}</span></label>
     <details ${opened ? "open" : ""}><summary>${safe(t.text)}</summary><textarea spellcheck="false" dir="auto" aria-label="${safe(t.text)}"></textarea><button class="button" style="margin-top:10px">${safe(t.again)}</button></details>`;
@@ -381,7 +422,7 @@ $("pack").onchange = () => {
   showResults();
 };
 for (const id of ["files", "camera"]) $(id).onchange = e => { addPhotos(e.target.files); e.target.value = ""; };
-$("same").onchange = showResults;
+$("same").onchange = () => { decided = true; if ($("same").checked) sameLetters(); showResults(); };
 $("drop").ondragover = e => { e.preventDefault(); $("drop").classList.add("over"); };
 $("drop").ondragleave = () => $("drop").classList.remove("over");
 $("drop").ondrop = e => { e.preventDefault(); $("drop").classList.remove("over"); addPhotos(e.dataTransfer.files); };

@@ -16,7 +16,7 @@ There is no server. Everything runs in the visitor's own browser, so the app nev
 
 **Food check.** Photos never leave the phone.
 
-1. `reader.js` straightens the photo, finds the text lines, and reads the letters with small neural networks.
+1. `reader.js` straightens the photo, finds the text lines, and reads the letters with small neural networks. It handles curved cans, light print on dark packs and sideways photos. Several photos around one product are joined into one answer.
 2. `checker.js` compares the text with the word lists in `data/words.json`. It allows one misread letter.
 
 The app finds the pack's letters by itself, or you can pick the language. It reads packs in Korean, Japanese, Chinese, Russian, and languages with Latin letters: English, French, German, Spanish, Italian, Portuguese, Dutch, Turkish, Indonesian, Malay, Swedish, Danish and Norwegian. The first visit downloads about 35 to 45 MB. After that, checking food works without internet.
