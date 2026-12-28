@@ -75,7 +75,9 @@
    "golead": "Near you, in your own map app",
    "gocity": "In {city}, in your own map app",
    "auto": "Find it automatically",
-   "remove": "Remove"
+   "remove": "Remove",
+   "install": "Install this app",
+   "ioshint": "On iPhone: tap Share, then Add to Home Screen."
   },
   "terms": {
    "pork": "Pork",
@@ -177,7 +179,9 @@
    "golead": "آپ کے قریب، آپ کی اپنی نقشہ ایپ میں",
    "gocity": "{city} میں، آپ کی اپنی نقشہ ایپ میں",
    "auto": "خود معلوم کریں",
-   "remove": "ہٹائیں"
+   "remove": "ہٹائیں",
+   "install": "یہ ایپ انسٹال کریں",
+   "ioshint": "آئی فون پر: Share دبائیں، پھر Add to Home Screen۔"
   },
   "terms": {
    "pork": "سور کا گوشت",
@@ -279,7 +283,9 @@
    "golead": "내 주변, 내 지도 앱에서",
    "gocity": "{city}, 내 지도 앱에서",
    "auto": "자동으로 찾기",
-   "remove": "삭제"
+   "remove": "삭제",
+   "install": "앱 설치하기",
+   "ioshint": "아이폰: 공유를 누른 뒤 홈 화면에 추가를 누르세요."
   },
   "terms": {
    "pork": "돼지고기",
@@ -381,7 +387,9 @@
    "golead": "بالقرب منك، في تطبيق خرائطك",
    "gocity": "في {city}، في تطبيق خرائطك",
    "auto": "اكتشاف تلقائي",
-   "remove": "إزالة"
+   "remove": "إزالة",
+   "install": "ثبّت التطبيق",
+   "ioshint": "على iPhone: اضغط مشاركة ثم إضافة إلى الشاشة الرئيسية."
   },
   "terms": {
    "pork": "لحم خنزير",
@@ -483,7 +491,9 @@
    "golead": "Di dekat Anda, di aplikasi peta Anda",
    "gocity": "Di {city}, di aplikasi peta Anda",
    "auto": "Temukan otomatis",
-   "remove": "Hapus"
+   "remove": "Hapus",
+   "install": "Pasang aplikasi ini",
+   "ioshint": "Di iPhone: ketuk Bagikan, lalu Tambah ke Layar Utama."
   },
   "terms": {
    "pork": "Babi",
@@ -585,7 +595,9 @@
    "golead": "Berdekatan anda, dalam aplikasi peta anda",
    "gocity": "Di {city}, dalam aplikasi peta anda",
    "auto": "Cari secara automatik",
-   "remove": "Buang"
+   "remove": "Buang",
+   "install": "Pasang aplikasi ini",
+   "ioshint": "Di iPhone: ketik Kongsi, kemudian Tambah ke Skrin Utama."
   },
   "terms": {
    "pork": "Babi",
@@ -687,7 +699,9 @@
    "golead": "Yakınınızda, kendi harita uygulamanızda",
    "gocity": "{city}, kendi harita uygulamanızda",
    "auto": "Otomatik bul",
-   "remove": "Kaldır"
+   "remove": "Kaldır",
+   "install": "Uygulamayı yükle",
+   "ioshint": "iPhone'da: Paylaş'a, sonra Ana Ekrana Ekle'ye dokunun."
   },
   "terms": {
    "pork": "Domuz eti",
@@ -789,7 +803,9 @@
    "golead": "আপনার কাছে, আপনার নিজের মানচিত্র অ্যাপে",
    "gocity": "{city}, আপনার নিজের মানচিত্র অ্যাপে",
    "auto": "স্বয়ংক্রিয়ভাবে খুঁজুন",
-   "remove": "সরান"
+   "remove": "সরান",
+   "install": "অ্যাপটি ইনস্টল করুন",
+   "ioshint": "আইফোনে: Share চাপুন, তারপর Add to Home Screen।"
   },
   "terms": {
    "pork": "শূকরের মাংস",
@@ -891,7 +907,9 @@
    "golead": "आपके पास, आपके अपने नक्शा ऐप में",
    "gocity": "{city} में, आपके अपने नक्शा ऐप में",
    "auto": "अपने आप पता करें",
-   "remove": "हटाएँ"
+   "remove": "हटाएँ",
+   "install": "यह ऐप इंस्टॉल करें",
+   "ioshint": "iPhone पर: Share दबाएँ, फिर Add to Home Screen।"
   },
   "terms": {
    "pork": "सूअर का मांस",
@@ -993,7 +1011,9 @@
    "golead": "Yaqiningizda, oʻz xarita ilovangizda",
    "gocity": "{city}, oʻz xarita ilovangizda",
    "auto": "Avtomatik aniqlash",
-   "remove": "Olib tashlash"
+   "remove": "Olib tashlash",
+   "install": "Ilovani oʻrnatish",
+   "ioshint": "iPhoneda: Share, keyin Add to Home Screen tugmasini bosing."
   },
   "terms": {
    "pork": "Choʻchqa goʻshti",
@@ -1095,7 +1115,9 @@
    "golead": "Рядом с вами, в вашем приложении карт",
    "gocity": "{city}, в вашем приложении карт",
    "auto": "Определить автоматически",
-   "remove": "Удалить"
+   "remove": "Удалить",
+   "install": "Установить приложение",
+   "ioshint": "На iPhone: нажмите «Поделиться», затем «На экран Домой»."
   },
   "terms": {
    "pork": "Свинина",
@@ -1197,7 +1219,9 @@
    "golead": "Près de vous, dans votre appli de cartes",
    "gocity": "{city}, dans votre appli de cartes",
    "auto": "Détecter automatiquement",
-   "remove": "Retirer"
+   "remove": "Retirer",
+   "install": "Installer l'appli",
+   "ioshint": "Sur iPhone : touchez Partager, puis Sur l'écran d'accueil."
   },
   "terms": {
    "pork": "Porc",
@@ -1299,7 +1323,9 @@
    "golead": "在您附近，用您自己的地图应用",
    "gocity": "{city}，用您自己的地图应用",
    "auto": "自动识别",
-   "remove": "移除"
+   "remove": "移除",
+   "install": "安装此应用",
+   "ioshint": "在 iPhone 上：点按“共享”，然后点按“添加到主屏幕”。"
   },
   "terms": {
    "pork": "猪肉",

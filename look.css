@@ -35,6 +35,7 @@ button, select, a, input, summary, .drop {outline-offset: 3px} :focus-visible {o
 section {animation: rise .45s both}
 
 select, input[type=text], input[type=search], textarea {width: 100%; min-height: 46px; padding: 9px 13px; border-radius: 11px; border: 1px solid rgba(214, 165, 72, .4); background: #124a3d}
+#install {animation: rise .5s both} .top {display: flex; justify-content: space-between; gap: 10px}
 #language {width: auto; min-width: 150px} textarea {min-height: 200px; line-height: 1.45}
 label.field {display: block; margin: 14px 0} label.field span {display: block; margin-bottom: 6px}
 .button {display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 9px 18px; border-radius: 11px; border: 1px solid var(--brass);

@@ -2,6 +2,12 @@
 
 Check food labels from photos, and find halal restaurants in any city. Free, in 13 languages, and it works like an app on a phone.
 
+### [Open the app](https://muhammadmuhib-2026.github.io/halal-checker/)
+
+| Check a label | Find halal food | In your language |
+|---|---|---|
+| ![A biscuit pack marked Not sure, because it has beef](docs/check.png) | ![Buttons that open halal restaurants, groceries and mosques in a map app](docs/restaurants.png) | ![The app in Urdu](docs/urdu.png) |
+
 I'm a Muslim student in Korea, and I couldn't tell from the pack whether a biscuit was okay to eat. This app started with that biscuit.
 
 ## How it works
@@ -44,6 +50,14 @@ Until you do this, marks stay on each person's own phone. It needs a free Fireba
 
 Look at new marks and restaurants in the Firebase console now and then, and delete wrong ones.
 
+## What I learned from testing
+
+_Coming soon: I'm testing the app with Muslim students at Woosong University._
+
+- **What people tried to do:**
+- **Where they got stuck:**
+- **What I changed because of it:**
+
 ## What the results mean
 
 | Result | Meaning |
@@ -62,6 +76,10 @@ If someone ticks "I can see a halal logo", "Not sure" becomes "Halal". Pork and 
 - The word lists and translations need checking by native speakers.
 - A restaurant found on a map or marked by a user is not certified. Ask before you eat.
 - It doesn't recognise halal logos by itself.
+
+## How it was made
+
+I came up with the idea, chose the features, and tested each version. I built the code together with Claude, an AI assistant.
 
 ## Thanks to
 

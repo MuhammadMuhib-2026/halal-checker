@@ -1,6 +1,6 @@
 // Keeps the app on the device, so it opens fast and checks food without internet.
 const BIG = "big-1";    // readers: change the number only when files in models/ or vendor/ change
-const APP = "app-2";
+const APP = "app-3";
 const FILES = ["./", "look.css", "app.js", "reader.js", "checker.js", "places.js", "marks.js", "config.js", "data/languages.json", "data/words.json",
   "manifest.webmanifest", ...["scene", "lantern", "steam", "tile", "icon", "plate", "bowl", "kebab", "basket", "mosque"].map(n => `img/${n}.svg`)];
 

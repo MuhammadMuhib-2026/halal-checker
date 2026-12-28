@@ -28,11 +28,11 @@ useWords(words);
 let t, names; // the words of the chosen language
 const say = (key, values = {}) => t[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
 
-function toast(text) {
+function toast(text, time = 2600) {
   $("toast").textContent = text;
   $("toast").hidden = false;
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => $("toast").hidden = true, 2600);
+  toast.timer = setTimeout(() => $("toast").hidden = true, time);
 }
 
 // ---------- The reader, working in the background ----------
@@ -393,6 +393,20 @@ $("near").onclick = () => goTo(new Promise((done, fail) => navigator.geolocation
   ? navigator.geolocation.getCurrentPosition(done, () => fail({code: 1}), {timeout: 15000, maximumAge: 300000}) : fail({code: 1}))
   .then(p => cityAt(+p.coords.latitude.toFixed(3), +p.coords.longitude.toFixed(3))));
 $("mapapp").onchange = () => { showMapButtons(); showPlaces(); };
+
+// The browser offers to install the app; iPhones have no such offer, so show people where to tap.
+let offer = null;
+const iphone = /iPhone|iPad/.test(navigator.userAgent), installed = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); offer = e; $("install").hidden = false; });
+addEventListener("appinstalled", () => $("install").hidden = true);
+if (iphone && !installed) $("install").hidden = false;
+$("install").onclick = async () => {
+  if (!offer) return toast(t.ioshint, 6000);
+  offer.prompt();
+  await offer.userChoice;
+  offer = null;
+  $("install").hidden = true;
+};
 
 setLanguage(wanted);
 openPage("check");
